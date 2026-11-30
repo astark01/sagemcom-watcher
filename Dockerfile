@@ -21,12 +21,13 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM python:3.12-alpine
 
 # Defaults, overridable with `-e`, `--env-file .env` or docker compose.
-# ROUTER_PASSWORD is required and intentionally not set here (no secret in the
-# image): pass it with `-e ROUTER_PASSWORD=...` or `--env-file .env`.
+# ROUTER_PASSWORD is required: it is declared empty on purpose (no secret in the
+# image) and the app refuses to start until it is provided at runtime.
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     ROUTER_HOST=192.168.1.1 \
     ROUTER_USERNAME=admin \
+    ROUTER_PASSWORD= \
     ROUTER_ENCRYPTION=SHA512 \
     WEB_PORT=3456 \
     HISTORY_FILE=/app/data/history.json \
