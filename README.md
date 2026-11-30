@@ -101,6 +101,16 @@ docker compose up -d --build
 
 History is persisted under `./data` on the host.
 
+### Configuration
+
+The image ships with sensible defaults (`ROUTER_HOST=192.168.1.1`, `ROUTER_USERNAME=admin`, `ROUTER_ENCRYPTION=SHA512`, `WEB_PORT=3456`, `HISTORY_FILE=/app/data/history.json`, `POLL_INTERVAL_SECONDS=60`) and exposes port `3456`. Override any of them with `-e VAR=value`, `--env-file .env` or the optional `.env` read by Docker Compose. Only `ROUTER_PASSWORD` is mandatory.
+
+### Permissions on the mounted data folder
+
+The container starts as root only to `chown` the mounted `/app/data` folder (without following symlinks), then runs the app as the fixed `app` user (`uid:gid 1000:1000`). No PUID/PGID settings are needed or supported. No other path is ever re-owned: if `HISTORY_FILE` points outside `/app/data`, its folder is only checked for write access.
+
+If the mount does not support `chown` (NTFS, SMB, NFS...), make sure the host folder is writable by uid/gid `1000:1000`; the container logs a clear error otherwise. Running with `--user` / `user:` skips the ownership fix, so the mounted folder must already be writable by that user.
+
 ## Development
 
 Install dev dependencies and run the test suite:
