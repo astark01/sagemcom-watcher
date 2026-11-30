@@ -13,7 +13,7 @@
 - **Background daemon polling** — periodic async polling of router stats.
 - **Smart storage** — a "constant / dynamic" separation algorithm only records changed values to minimize disk usage.
 - **Daily chunking** — splits history into daily JSON files for fast queries.
-- **Embedded web UI** — live interactive dashboard built with `aiohttp` and `Chart.js`.
+- **Embedded web UI** — built with `aiohttp` and `Chart.js`. The **Overview** tab is a dashboard (internet status, throughput, optical signal, memory/CPU, connected devices, interfaces, Wi-Fi, router identity) with a period selector and a live/delayed status indicator; the **Metrics explorer** tab keeps the per-metric charts, search, filters and CSV export.
 - **Docker ready** — deployable via Docker / Docker Compose with persistent data volumes.
 
 ## Prerequisites
